@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ChatTidy</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header class="header">
+        <img class="brand-logo" src="assets/logo.svg" alt="">
+        <div class="brand-copy">
+          <p class="eyebrow">CHATTIDY</p>
+          <h1>Conversation Cleaner</h1>
+        </div>
+        <button id="stats-button" class="stats-button" type="button">Stats</button>
+      </header>
+      <section id="conversations-view">
+        <p class="hint">Select conversations to delete. Deletion cannot be undone.</p>
+        <div class="toolbar">
+          <button id="scan" class="refresh-button" type="button">Refresh conversation list</button>
+          <label class="select-all"><input id="select-all" type="checkbox" disabled> Select all</label>
+        </div>
+        <div id="status-box" class="status-box">
+          <span class="status-dot" aria-hidden="true"></span>
+          <p id="status" role="status" aria-live="polite">Open ChatGPT, then refresh the list.</p>
+        </div>
+        <div class="list-heading">
+          <h2>Conversations</h2>
+          <span class="list-caption">Choose one or more to remove</span>
+        </div>
+        <ul id="conversations" aria-label="Conversations"></ul>
+        <button id="delete" class="danger" type="button" disabled>Delete selected</button>
+        <p class="footnote">Refresh loads older conversations from the ChatGPT sidebar when available.</p>
+      </section>
+      <section id="stats-view" hidden>
+        <div class="stats-heading">
+          <div>
+            <h2>Deletion history</h2>
+            <p id="stats-count" class="stats-count">Loading local history…</p>
+          </div>
+          <button id="back-button" class="back-button" type="button">Back</button>
+        </div>
+        <p id="history-status" class="history-status" role="status" aria-live="polite"></p>
+        <ul id="history-list" aria-label="Deleted conversations"></ul>
+        <p id="history-empty" class="empty-state" hidden>No conversations have been deleted with this extension yet.</p>
+        <p class="footnote">History is stored locally in this browser profile. It is not uploaded or synced.</p>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
