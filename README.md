@@ -45,3 +45,7 @@ History collection starts with the version that introduced Stats. Deletions made
 - `https://chatgpt.com/*` and `https://chat.openai.com/*` — read the sidebar and perform actions selected by the user.
 
 ChatTidy has no backend and the extension code contains no analytics, remote scripts, or third-party API calls.
+
+## License
+
+ChatTidy is distributed under the MIT License. See [LICENSE](LICENSE) for details.
